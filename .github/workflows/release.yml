@@ -41,7 +41,7 @@ jobs:
         name: release-assets
         path: dist
     - run: python scripts/release.py verify-assets
-    - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+    - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
       with:
         dotnet-version: 8.0.x
     - run: test -n "$NUGET_USER" || { echo "Set the NUGET_USER repository variable to your NuGet.org username."
@@ -83,7 +83,7 @@ jobs:
         test "$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft)" = false
         gh release download "$RELEASE_TAG" --dir dist
         python scripts/release.py verify-assets
-    - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+    - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
       with:
         dotnet-version: 8.0.x
     - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841
